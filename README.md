@@ -23,10 +23,18 @@ A sleek, animated scientific calculator built with HTML, CSS, and JavaScript. Fe
 
 - Numbers: `0-9`
 - Operators: `+`, `-`, `*`, `/`, `%`, `^`, `(`, `)`
-- Functions: Type `sin(`, `cos(`, etc.
+- Functions: use the on-screen buttons (`sin`, `cos`, `tan`, `log`, `√`). Angles are in radians
 - Calculate: `Enter` or `=`
 - Clear: `Escape`
 - Delete: `Backspace`
+
+## Tests
+
+The expression parser in `evaluator.js` has unit tests (Node 18 or newer, nothing to install):
+
+```
+node --test tests/evaluator.test.js
+```
 
 ## Technologies Used
 
