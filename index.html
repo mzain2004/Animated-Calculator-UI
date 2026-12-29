@@ -2,60 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modern Scientific Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A scientific calculator that prints every sum on a paper tape.">
+  <meta name="theme-color" content="#b9c9d6">
+  <title>Printing calculator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3b21b'/%3E%3Cpath d='M9 12h14M9 20h14' stroke='%233a2503' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <!-- Font Awesome for Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <div class="container">
-    <div class="calculator">
-      <div class="display-container">
-        <div class="history" id="history"></div>
-        <div class="result" id="display">0</div>
+  <main>
+    <h1 class="visually-hidden">Printing calculator</h1>
+    <section class="paper" aria-label="Past sums">
+      <div id="roll" class="roll">
+        <ol id="tape"></ol>
       </div>
-      
-      <div class="buttons">
-        <!-- Scientific Functions -->
-        <button class="btn func" onclick="appendFunction('sin')">sin</button>
-        <button class="btn func" onclick="appendFunction('cos')">cos</button>
-        <button class="btn func" onclick="appendFunction('tan')">tan</button>
-        <button class="btn func" onclick="appendFunction('log')">log</button>
-
-        <button class="btn func" onclick="appendOperator('(')">(</button>
-        <button class="btn func" onclick="appendOperator(')')">)</button>
-        <button class="btn func" onclick="appendOperator('^')">^</button>
-        <button class="btn func" onclick="appendFunction('sqrt')">√</button>
-
-        <!-- Standard Functions -->
-        <button class="btn operator" onclick="clearDisplay()">AC</button>
-        <button class="btn operator" onclick="deleteLast()" aria-label="Delete last character"><i class="fas fa-backspace"></i></button>
-        <button class="btn operator" onclick="appendOperator('%')">%</button>
-        <button class="btn operator" onclick="appendOperator('÷')">÷</button>
-
-        <button class="btn number" onclick="appendNumber('7')">7</button>
-        <button class="btn number" onclick="appendNumber('8')">8</button>
-        <button class="btn number" onclick="appendNumber('9')">9</button>
-        <button class="btn operator" onclick="appendOperator('×')">×</button>
-
-        <button class="btn number" onclick="appendNumber('4')">4</button>
-        <button class="btn number" onclick="appendNumber('5')">5</button>
-        <button class="btn number" onclick="appendNumber('6')">6</button>
-        <button class="btn operator" onclick="appendOperator('-')">−</button>
-
-        <button class="btn number" onclick="appendNumber('1')">1</button>
-        <button class="btn number" onclick="appendNumber('2')">2</button>
-        <button class="btn number" onclick="appendNumber('3')">3</button>
-        <button class="btn operator" onclick="appendOperator('+')">+</button>
-
-        <button class="btn number zero" onclick="appendNumber('0')">0</button>
-        <button class="btn number" onclick="appendNumber('.')">.</button>
-        <button class="btn equal" onclick="calculate()">=</button>
+      <button type="button" id="tear">Tear off</button>
+    </section>
+    <section class="machine" aria-label="Calculator">
+      <div class="window">
+        <output id="display" tabindex="0" aria-label="Current sum">0</output>
       </div>
-    </div>
-  </div>
+      <p id="message" role="status"></p>
+      <div id="keys">
+        <button type="button" class="key fn" data-key="sin">sin</button>
+        <button type="button" class="key fn" data-key="cos">cos</button>
+        <button type="button" class="key fn" data-key="tan">tan</button>
+        <button type="button" class="key fn" data-key="log">log</button>
+        <button type="button" class="key fn" data-key="(" aria-label="Open bracket">(</button>
+        <button type="button" class="key fn" data-key=")" aria-label="Close bracket">)</button>
+        <button type="button" class="key fn" data-key="^" aria-label="To the power of">x<sup>y</sup></button>
+        <button type="button" class="key fn" data-key="sqrt" aria-label="Square root">√</button>
+        <button type="button" class="key edit" data-key="clear" aria-label="Clear">C</button>
+        <button type="button" class="key edit" data-key="delete" aria-label="Delete last">⌫</button>
+        <button type="button" class="key op" data-key="%" aria-label="Percent">%</button>
+        <button type="button" class="key op" data-key="÷" aria-label="Divide">÷</button>
+        <button type="button" class="key num" data-key="7">7</button>
+        <button type="button" class="key num" data-key="8">8</button>
+        <button type="button" class="key num" data-key="9">9</button>
+        <button type="button" class="key op" data-key="×" aria-label="Multiply">×</button>
+        <button type="button" class="key num" data-key="4">4</button>
+        <button type="button" class="key num" data-key="5">5</button>
+        <button type="button" class="key num" data-key="6">6</button>
+        <button type="button" class="key op" data-key="-" aria-label="Subtract">−</button>
+        <button type="button" class="key num" data-key="1">1</button>
+        <button type="button" class="key num" data-key="2">2</button>
+        <button type="button" class="key num" data-key="3">3</button>
+        <button type="button" class="key op" data-key="+" aria-label="Add">+</button>
+        <button type="button" class="key num" data-key="0">0</button>
+        <button type="button" class="key num" data-key="." aria-label="Decimal point">.</button>
+        <button type="button" class="key equals" data-key="equals" aria-label="Equals">=</button>
+      </div>
+    </section>
+  </main>
   <script src="evaluator.js"></script>
-  <script src="script.js"></script>
+  <script src="expression.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,55 +1,40 @@
-# Modern Scientific Calculator
+# Printing calculator
 
-A sleek, animated scientific calculator built with HTML, CSS, and JavaScript. Features a glassmorphism UI design with smooth animations and full keyboard support.
+A scientific calculator that prints every sum on a paper tape, like the desk calculators of the 1970s. Plain HTML, CSS and JavaScript, with nothing to install or build.
 
-## Features
+Open `index.html` in a browser.
 
-- **Basic Arithmetic**: Addition, subtraction, multiplication, division
-- **Scientific Functions**: Sine, cosine, tangent, logarithm, square root, power
-- **Keyboard Support**: Type numbers and operators directly from your keyboard
-- **History Display**: Shows the previous calculation
-- **Responsive Design**: Works on desktop and mobile devices
-- **Glassmorphism UI**: Modern, translucent design with backdrop blur effects
-- **Animated Background**: Dynamic gradient animation
+## What it does
 
-## How to Use
+- Arithmetic, powers, percent, brackets, square root, base-10 logarithm, and sine, cosine and tangent in radians
+- Prints each sum on the tape. Click a line to use its result again, or **Tear off** to start a new tape
+- Keeps the last 30 lines in your browser
+- Leaves a sum in place when it has no answer, so you can correct it
 
-1. Open `index.html` in your web browser
-2. Click buttons or use your keyboard to input calculations
-3. Press `=` or `Enter` to calculate
-4. Use `AC` to clear or `Backspace` to delete last character
+## Keyboard
 
-### Keyboard Shortcuts
+| Key | Action |
+| --- | --- |
+| `0`–`9` `.` `+` `-` `*` `/` `%` `^` `(` `)` | Type a sum |
+| `Enter` or `=` | Work it out |
+| `Backspace` | Delete the last character |
+| `Escape` | Clear |
 
-- Numbers: `0-9`
-- Operators: `+`, `-`, `*`, `/`, `%`, `^`, `(`, `)`
-- Functions: use the on-screen buttons (`sin`, `cos`, `tan`, `log`, `√`). Angles are in radians
-- Calculate: `Enter` or `=`
-- Clear: `Escape`
-- Delete: `Backspace`
+## How it's built
 
-## Tests
+| File | Job |
+| --- | --- |
+| `evaluator.js` | Parses a sum and works it out. It never runs input as code |
+| `expression.js` | Decides what each key does to the sum being typed |
+| `app.js` | Connects both to the page, the keyboard and the tape |
+| `fonts/` | Jost and B612 Mono, under the SIL Open Font License |
 
-The expression parser in `evaluator.js` has unit tests (Node 18 or newer, nothing to install):
+The first two don't touch the page, so they are tested directly with Node 18 or newer:
 
 ```
-node --test tests/evaluator.test.js
+node --test tests/evaluator.test.js tests/expression.test.js
 ```
-
-## Technologies Used
-
-- HTML5
-- CSS3 (with animations and glassmorphism effects)
-- JavaScript (ES6+)
-
-## Browser Support
-
-Works in all modern browsers that support CSS backdrop-filter.
-
-## Contributing
-
-Feel free to fork and submit pull requests for improvements!
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
+[MIT](LICENSE)

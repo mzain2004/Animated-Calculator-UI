@@ -1,155 +1,125 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+/* Modelled on the moulded printing calculators of the 1970s: one colour of rubber
+   for the body and the keys, and a paper roll that feeds out of the top. */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+@font-face { font-family: Jost; src: url(fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "B612 Mono"; src: url(fonts/b612-mono.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --desk: #b9c9d6;
+  --rubber: #f3b21b;
+  --rubber-light: #ffc941;
+  --rubber-dark: #cf8d06;
+  --ink: #3a2503;
+  --paper: #fdfdfb;
+  --print: #37408f;
 }
+
+* { box-sizing: border-box; }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
-    background-size: 400% 400%;
-    animation: gradientBG 15s ease infinite;
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: Jost, "Century Gothic", sans-serif;
 }
 
-@keyframes gradientBG {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+main { width: min(100%, 392px); padding: 12px 16px 20px; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--print); outline-offset: 2px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Paper */
+
+.paper { position: relative; width: 74%; margin: 0 auto; }
+
+.roll {
+  height: clamp(72px, calc(100dvh - 620px), 210px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  /* The torn top edge */
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 10px 6px repeat-x,
+        linear-gradient(#000 0 0) 0 6px / 100% 100% no-repeat;
 }
 
-.container {
-    position: relative;
+#tape {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 14px 6px 8px;
+  font: 14px/1.4 "B612 Mono", monospace;
+  color: var(--print);
 }
 
-.calculator {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-radius: 20px;
-    padding: 20px;
-    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    width: 380px;
-    max-width: 95vw;
+#tape button { width: 100%; padding: 5px 10px; border: 0; background: none; text-align: right; }
+#tape button:hover { background: #e9ebf8; }
+#tape span { display: block; overflow-wrap: anywhere; }
+#tape .sum { opacity: .8; }
+#tape .result { font-size: 17px; }
+#tape .result::before { content: "= "; }
+
+.printed { animation: feed .45s steps(6); }
+@keyframes feed { from { margin-bottom: -50px; } }
+
+#tear { position: absolute; left: calc(100% + 8px); bottom: 14px; width: 52px; padding: 4px 0; border: 0; background: none; font-size: 14px; line-height: 1.15; text-align: left; }
+#tear:hover { text-decoration: underline; }
+.paper:has(#tape:empty) #tear { visibility: hidden; }
+
+/* Machine */
+
+.machine {
+  position: relative;
+  padding: 18px;
+  border-radius: 26px 26px 38px 38px;
+  background: linear-gradient(var(--rubber-light), var(--rubber) 30%);
+  box-shadow: inset 0 -8px 0 var(--rubber-dark), 0 22px 30px -14px #31455a80;
 }
 
-.display-container {
-    width: 100%;
-    margin-bottom: 20px;
-    text-align: right;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 10px;
-    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+/* The slot that the paper comes out of */
+.machine::before { content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 7px; border-radius: 0 0 6px 6px; background: var(--ink); }
+
+.window { margin-top: 4px; border-radius: 12px; background: var(--ink); color: #ffd98a; }
+
+#display {
+  display: block;
+  padding: 12px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  text-align: right;
+  font: 34px/1.2 "B612 Mono", monospace;
 }
 
-.history {
-    min-height: 20px;
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.6);
-    margin-bottom: 5px;
-    word-wrap: break-word;
+#message { min-height: 20px; margin: 5px 4px; font-size: 14px; line-height: 20px; font-weight: 500; }
+
+#keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+
+.key {
+  height: clamp(42px, 7dvh, 56px);
+  border: 0;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 25%, var(--rubber-light), var(--rubber) 75%);
+  box-shadow: 0 5px 0 var(--rubber-dark), 0 6px 5px 1px #7a520366;
+  font-size: 24px;
+  font-weight: 500;
+  touch-action: manipulation;
+  transition: transform .07s, box-shadow .07s;
 }
 
-.result {
-    font-size: 2.5rem;
-    color: #fff;
-    font-weight: 500;
-    word-wrap: break-word;
-    word-break: break-all;
-}
+.key:hover { background: var(--rubber-light); }
 
-.buttons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-}
+.key:active, .key.down { transform: translateY(4px) scale(.98, .96); box-shadow: 0 1px 0 var(--rubber-dark), 0 1px 2px #7a520366; }
 
-.btn {
-    padding: 15px;
-    border: none;
-    outline: none;
-    border-radius: 12px;
-    font-size: 1.1rem;
-    cursor: pointer;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    transition: all 0.3s ease;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-}
+.key.fn { height: clamp(34px, 5.4dvh, 42px); border-radius: 15px; font-size: 18px; }
+.key sup { font-size: .65em; line-height: 0; }
+.key.equals { grid-column: span 2; background: var(--ink); color: #ffd98a; box-shadow: 0 5px 0 #1c1100, 0 6px 5px 1px #7a520366; }
 
-.btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
-}
-
-.btn:active {
-    transform: translateY(1px);
-}
-
-.btn.operator {
-    background: rgba(255, 166, 0, 0.2);
-    color: #ffb74d;
-    font-weight: 600;
-}
-
-.btn.operator:hover {
-    background: rgba(255, 166, 0, 0.3);
-}
-
-.btn.func {
-    background: rgba(0, 255, 255, 0.1);
-    color: #4dd0e1;
-    font-size: 0.9rem;
-}
-
-.btn.func:hover {
-    background: rgba(0, 255, 255, 0.2);
-}
-
-.btn.equal {
-    grid-column: span 2;
-    background: linear-gradient(45deg, #ff512f, #dd2476);
-    color: white;
-    font-weight: 600;
-}
-
-.btn.equal:hover {
-    background: linear-gradient(45deg, #ff6b4a, #ef4089);
-    box-shadow: 0 0 20px rgba(221, 36, 118, 0.4);
-}
-
-.btn.zero {
-    /* grid-column: span 2; */ /* Optional: make zero wide if desired, but standard is 1x1 in this grid */
-}
-
-/* Responsive adjustments */
-@media (max-width: 400px) {
-    .calculator {
-        width: 100%;
-        height: 100vh;
-        border-radius: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-    }
-    
-    .display-container {
-        flex-grow: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        background: transparent;
-        box-shadow: none;
-    }
-    
-    .buttons {
-        padding-bottom: 20px;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
 }
