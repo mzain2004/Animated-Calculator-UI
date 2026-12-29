@@ -30,7 +30,7 @@
 
         <!-- Standard Functions -->
         <button class="btn operator" onclick="clearDisplay()">AC</button>
-        <button class="btn operator" onclick="deleteLast()"><i class="fas fa-backspace"></i></button>
+        <button class="btn operator" onclick="deleteLast()" aria-label="Delete last character"><i class="fas fa-backspace"></i></button>
         <button class="btn operator" onclick="appendOperator('%')">%</button>
         <button class="btn operator" onclick="appendOperator('÷')">÷</button>
 
@@ -55,6 +55,7 @@
       </div>
     </div>
   </div>
+  <script src="evaluator.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
